@@ -1,0 +1,3 @@
+# FlowCount uses classical OpenCV only (no MediaPipe).
+opencv-contrib-python>=4.9,<6
+numpy>=1.24

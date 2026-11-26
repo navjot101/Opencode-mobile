@@ -1,0 +1,5 @@
+# Core dependencies for all four mini-projects
+# Python 3.10+ recommended (tested with 3.12)
+opencv-contrib-python>=4.9,<6
+mediapipe>=1.0,<2
+numpy>=1.24

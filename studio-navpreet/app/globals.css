@@ -1,0 +1,150 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ivory: #f5f1e8;
+  --ink: #1c1b18;
+  --terra: #c4623a;
+  --brass: #b08d4c;
+  --bp: #0e2a52;
+  --bp-line: #3d6cb0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-ivory text-ink font-body antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: var(--terra);
+  color: var(--ivory);
+}
+
+/* ── Blueprint mode ─────────────────────────────────────────── */
+html.blueprint body {
+  background: var(--bp);
+  color: #dbe7f7;
+}
+html.blueprint .bp-surface {
+  background: var(--bp) !important;
+  color: #dbe7f7 !important;
+  border-color: var(--bp-line) !important;
+}
+html.blueprint .bp-ink {
+  color: #dbe7f7 !important;
+}
+html.blueprint .bp-mute {
+  color: #9db8dd !important;
+}
+html.blueprint .bp-accent {
+  color: #7fa8e0 !important;
+}
+html.blueprint .bp-grid {
+  background-image: linear-gradient(rgba(127, 168, 224, 0.12) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(127, 168, 224, 0.12) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+/* ── Typography helpers ─────────────────────────────────────── */
+.display-hero {
+  @apply font-display font-light leading-[0.95] tracking-tight;
+  font-size: clamp(3rem, 10vw, 8.5rem);
+}
+.display-xl {
+  @apply font-display font-light leading-[1.02] tracking-tight;
+  font-size: clamp(2.25rem, 6vw, 5rem);
+}
+.display-lg {
+  @apply font-display font-light leading-[1.05];
+  font-size: clamp(1.75rem, 4vw, 3.25rem);
+}
+.eyebrow {
+  @apply font-body text-[11px] uppercase tracking-widest2 text-terra;
+}
+html.blueprint .eyebrow {
+  color: #7fa8e0;
+}
+
+/* ── Blueprint hairlines & grid motif ───────────────────────── */
+.hairline {
+  @apply border-t border-ink/15;
+}
+html.blueprint .hairline {
+  border-color: rgba(127, 168, 224, 0.3);
+}
+.bg-grid-faint {
+  background-image: linear-gradient(rgba(28, 27, 24, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(28, 27, 24, 0.045) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* ── Buttons ────────────────────────────────────────────────── */
+.btn-primary {
+  @apply inline-flex items-center gap-3 bg-ink text-ivory px-7 py-4 text-sm uppercase tracking-widest2 transition-colors duration-300 hover:bg-terra;
+}
+.btn-outline {
+  @apply inline-flex items-center gap-3 border border-ink/40 px-7 py-4 text-sm uppercase tracking-widest2 transition-colors duration-300 hover:border-terra hover:text-terra;
+}
+html.blueprint .btn-primary {
+  background: #7fa8e0;
+  color: #081c3a;
+}
+html.blueprint .btn-outline {
+  border-color: rgba(127, 168, 224, 0.5);
+  color: #dbe7f7;
+}
+
+/* ── Custom cursor (desktop) ────────────────────────────────── */
+@media (pointer: fine) {
+  .cursor-native-hide {
+    cursor: none;
+  }
+  .cursor-native-hide a,
+  .cursor-native-hide button {
+    cursor: none;
+  }
+}
+
+/* ── Scrollbar ──────────────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--ivory);
+}
+::-webkit-scrollbar-thumb {
+  background: #c9c2b2;
+  border-radius: 5px;
+}
+html.blueprint ::-webkit-scrollbar-track {
+  background: var(--bp);
+}
+html.blueprint ::-webkit-scrollbar-thumb {
+  background: var(--bp-line);
+}
+
+/* ── Reduced motion ─────────────────────────────────────────── */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Hide number input spinners for forms */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+}
